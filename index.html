@@ -1,98 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talvok — browser extensions that keep your files on your computer</title>
-<meta name="description" content="Talvok is a one-person studio. Export Button turns any web table into a clean Excel file; PDF Page Organizer merges, splits and reorders PDF pages inside your browser. Don’t take our word for it: both ask the browser for no special permissions.">
-<meta property="og:title" content="Talvok — independent studio">
-<meta property="og:description" content="Browser extensions and games. Your files never leave your computer.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightglow by Talvok — night landscapes made with AI</title>
+<meta name="description" content="Nightglow: night landscapes made with AI, one night at a time. Watch them all and follow @talvokstudio. Also from Talvok: browser extensions that keep your files on your computer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://talvok.github.io/">
+<meta property="og:title" content="Nightglow by Talvok">
+<meta property="og:description" content="Night landscapes made with AI. One night at a time.">
+<meta property="og:image" content="https://talvok.github.io/img/nightglow-anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A mountain ridge rising out of a sea of clouds at night.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050C17">
 <style>
-  :root{color-scheme:dark}
-  body{margin:0;background:#060B16;color:#F1EFE8;line-height:1.6;
-       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-  main{max-width:34rem;margin:0 auto;padding:4.5rem 1.5rem 5rem}
-  h1{font-size:2rem;letter-spacing:-0.02em;margin:0 0 .25rem}
-  .s{color:#2F5BFF;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 1.5rem}
-  .intro{color:#8A867C;margin:0 0 2.5rem}
-  h2{font-size:1.05rem;margin:0 0 .15rem}
-  .prodotto{padding:1.4rem 0;border-bottom:1px solid #1A2232}
-  .prodotto p{color:#8A867C;margin:.15rem 0 .1rem}
-  .prodotto .it{color:#5F5C55;font-size:.92rem;margin-bottom:.7rem}
-  .negozi a{display:inline-block;margin:0 1.1rem .2rem 0;font-size:.95rem}
-  p{color:#8A867C}
-  ul{list-style:none;padding:0;margin:2.5rem 0 0}
-  li{padding:.5rem 0;border-bottom:1px solid #1A2232}
-  .servizio{font-size:.9rem}
-  a{color:#2F5BFF;text-decoration:none}
-  a:hover{text-decoration:underline}
-  .dove{margin-top:2.5rem}
-  .dove h2{font-size:1.05rem;margin-bottom:.4rem}
-  .dove p{margin:0 0 .8rem}
-  .dove a{display:inline-block;margin:0 1.1rem .35rem 0;font-size:.95rem}
-  footer{color:#5F5C55;font-size:.85rem;margin-top:2.5rem}
-</style></head>
-<body><main>
-  <h1>Talvok</h1>
-  <p class="s">Independent studio</p>
-  <p class="intro">Browser extensions and games, built in public by one person.
-  Everything here runs on your own computer: no account, no upload, no data collection.</p>
+  /* Colori misurati sulle immagini delle notti, misure dai riferimenti (26/11/2026). */
+  :root{
+    color-scheme:dark;
+    --fondo:#050C17; --linea:#203251; --bordo:#536484;
+    --testo:#D9EEF9; --testo2:#A8ABBA; --testo3:#7884A0; --blu:#2F5BFF;
+    --margine:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html{background:var(--fondo)}
+  body{margin:0;background:var(--fondo);color:var(--testo);line-height:1.5;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  img{display:block;width:100%;height:auto}
+  a{color:inherit}
+  .etichetta{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--testo2);margin:0}
 
-  <div class="prodotto">
-    <h2>Export Button</h2>
-    <p>Any table on any web page becomes a clean Excel file in one click. Real numbers, real dates,
-    leading zeros kept — and it reads tables inside iframes, where other exporters stop.</p>
-    <p class="it">Qualsiasi tabella del web in un file Excel pulito, con un clic.</p>
-    <p class="negozi">
-      <a href="https://chromewebstore.google.com/detail/heiihlboddffjcbfmcfokgilkoecloph">Chrome</a>
-      <a href="https://microsoftedge.microsoft.com/addons/detail/ongeneafdldogmoknfiojaknbaehgfmg">Edge</a>
-      <a href="/export-button/">How it works</a>
-    </p>
+  /* --- Apertura: la notte piu recente ---------------------------------- */
+  .primo{position:relative}
+  .apertura{position:relative;height:calc(100svh - 120px);min-height:520px;overflow:hidden;background:#15233B}
+  .apertura .immagine{display:block;height:100%}
+  .apertura img{height:100%;object-fit:cover;object-position:50% 100%}
+  .apertura::before,.apertura::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+  .apertura::before{top:0;height:240px;background:linear-gradient(rgba(5,12,23,.62),rgba(5,12,23,.3) 60%,rgba(5,12,23,0))}
+  .apertura::after{bottom:0;height:120px;background:linear-gradient(rgba(5,12,23,0),rgba(5,12,23,.64))}
+  .testa{position:absolute;top:24px;left:var(--margine);right:var(--margine);z-index:1}
+  h1{font-size:clamp(2.75rem,1.6rem + 4.6vw,4.5rem);line-height:1;letter-spacing:-.04em;font-weight:700;margin:20px 0 0}
+  .sotto{font-size:18px;line-height:1.4;letter-spacing:-.02em;color:var(--testo2);margin:8px 0 0}
+  .ultima{position:absolute;left:var(--margine);right:var(--margine);bottom:18px;z-index:1;
+          display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .ultima .nome{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.02em;margin:0}
+  .ultima time,.notte time{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--testo2)}
+  .guarda{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;flex:none;
+          background:var(--blu);color:#fff;font-size:15px;font-weight:600;text-decoration:none}
+  .guarda svg{width:10px;height:12px;fill:currentColor}
+  .guarda:hover{background:#4670FF}
+
+  /* --- Le altre notti, verticali come i reel --------------------------- */
+  .notti{padding:32px var(--margine) 0}
+  .notti ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 12px}
+  .notte{display:block;text-decoration:none}
+  .notte .foto{aspect-ratio:9/16;overflow:hidden}
+  .notte img{height:100%;object-fit:cover;transition:transform .5s ease}
+  .notte:hover img{transform:scale(1.02)}
+  .notte .riga{margin-top:10px}
+  .notte .nome{display:block;font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+  .notte time{color:var(--testo3);font-size:12px;margin-top:2px}
+  @media (prefers-reduced-motion:reduce){.notte img{transition:none}.notte:hover img{transform:none}}
+
+  /* --- Profili --------------------------------------------------------- */
+  .profili{padding:64px var(--margine) 0}
+  .profili h2{font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:600;margin:0 0 18px}
+  .profili h2 strong{color:#fff}
+  .profili ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .profili a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--bordo);
+             border-radius:999px;font-size:15px;text-decoration:none}
+  .profili a:hover{border-color:var(--blu)}
+
+  /* --- Dallo studio ---------------------------------------------------- */
+  .studio{padding:88px var(--margine) 0}
+  .studio > h2{margin:0 0 12px}
+  .intro{color:var(--testo2);font-size:16px;line-height:1.6;margin:0 0 8px;max-width:42rem}
+  .prodotto{padding:24px 0;border-bottom:1px solid var(--linea)}
+  .prodotto h3{font-size:20px;letter-spacing:-.02em;font-weight:600;margin:0 0 6px}
+  .prodotto p{color:var(--testo2);font-size:16px;line-height:1.6;margin:0 0 6px}
+  .prodotto .it{color:var(--testo3);font-size:15px;margin-bottom:12px}
+  .studio > .prodotto{border-bottom:0}
+  .unita{white-space:nowrap}
+  .negozi{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}
+  .negozi a,.servizio a{color:var(--testo);text-decoration:underline;text-decoration-color:var(--blu);
+          text-decoration-thickness:2px;text-underline-offset:5px;font-size:15px;line-height:2.6}
+  .negozi a:hover,.servizio a:hover{color:#fff}
+  .servizio{list-style:none;margin:32px var(--margine) 0;padding:0;border-top:1px solid var(--linea)}
+  .servizio li{border-bottom:1px solid var(--linea)}
+  .servizio a{display:block;font-size:14px}
+  footer{color:var(--testo3);font-size:14px;padding:28px var(--margine) 48px;margin:0}
+
+  /* --- Desktop: l'apertura a tutta altezza a destra, le altre accanto --- */
+  @media (min-width:900px){
+    .primo{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;min-height:100vh}
+    .apertura{grid-column:2;grid-row:1 / 3;height:100vh;min-height:640px;aspect-ratio:9/16}
+    .apertura::before{display:none}
+    .apertura::after{height:140px}
+    .ultima{left:24px;right:24px;bottom:22px}
+    .testa{position:static;grid-column:1;grid-row:1;padding:32px var(--margine) 0}
+    h1{margin-top:56px}
+    .sotto{font-size:22px;margin:14px 0 0}
+    .notti{grid-column:1;grid-row:2;align-self:end;padding:48px var(--margine) 48px}
+    .notti ol{grid-template-columns:repeat(3,minmax(0,220px));gap:16px}
+    .notte .riga{margin-top:10px}
+    .profili{padding-top:88px}
+    .prodotti{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+    .studio > .prodotto{max-width:42rem}
+    .servizio{display:flex;gap:28px;padding-top:8px}
+    .servizio li{border:0}
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="primo">
+    <div class="apertura">
+      <a class="immagine" href="https://www.instagram.com/talvokstudio/reel/DgLLWbOu_6B/" tabindex="-1" aria-hidden="true">
+        <img src="/img/notte-2026-11-25.webp" width="900" height="1600" fetchpriority="high"
+             alt="A waterfall of clouds pours off a mountain ridge under the Milky Way; a person sits by a lantern on the rock.">
+      </a>
+      <div class="ultima">
+        <div>
+          <p class="nome">Above the clouds</p>
+          <time datetime="2026-11-25">25 Nov</time>
+        </div>
+        <a class="guarda" href="https://www.instagram.com/talvokstudio/reel/DgLLWbOu_6B/" aria-label="Above the clouds, 25 November: watch the reel"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch the reel</a>
+      </div>
+    </div>
+    <header class="testa">
+      <p class="etichetta">Talvok</p>
+      <h1>Nightglow</h1>
+      <p class="sotto">one night at a time, made with AI</p>
+    </header>
+
+    <section class="notti" aria-label="Earlier nights">
+      <p class="etichetta">Earlier nights</p>
+      <ol>
+        <li><a class="notte" href="https://www.instagram.com/talvokstudio/reel/DgIQK7aOoID/">
+          <div class="foto" style="background:#222A23"><img src="/img/notte-2026-11-24.webp" width="900" height="1600" loading="lazy"
+               alt="Looking straight up from the snow: a ring of pine trees and a pink and green aurora arcing overhead."></div>
+          <div class="riga"><span class="nome">The sky starts moving</span><time datetime="2026-11-24">24 Nov</time></div>
+        </a></li>
+        <li><a class="notte" href="https://www.instagram.com/talvokstudio/reel/Df55WnToSMY/">
+          <div class="foto" style="background:#10294A"><img src="/img/notte-2026-11-19.webp" width="900" height="1600" loading="lazy"
+               alt="A full moon and a shooting star over a beach where the waves glow blue."></div>
+          <div class="riga"><span class="nome">A glowing shore</span><time datetime="2026-11-19">19 Nov</time></div>
+        </a></li>
+        <li><a class="notte" href="https://www.instagram.com/talvokstudio/reel/Dfxfs28oFD8/">
+          <div class="foto" style="background:#0C2F88"><img src="/img/notte-2026-11-15.webp" width="900" height="1600" loading="lazy"
+               alt="A snowy forest and a creek under the Milky Way, with a shooting star."></div>
+          <div class="riga"><span class="nome">The quietest night</span><time datetime="2026-11-15">15 Nov</time></div>
+        </a></li>
+      </ol>
+    </section>
   </div>
 
-  <div class="prodotto">
-    <h2>PDF Page Organizer</h2>
-    <p>Merge, split, reorder, rotate and delete PDF pages inside the browser. Images to PDF and PDF
-    to images too. The file never leaves your computer, so it still works with the wi-fi switched off.</p>
-    <p class="it">Unisci, dividi e riordina le pagine dei PDF senza mandarli a nessuno.</p>
-    <p class="negozi">
-      <a href="https://chromewebstore.google.com/detail/hdodabanbdmjgcpglgcaebekhhhbinam">Chrome</a>
-      <a href="https://microsoftedge.microsoft.com/addons/detail/ehnnpadajelgififdmbkmdcfdnjpmhin">Edge</a>
-      <a href="/pdf-page-organizer/">How it works</a>
-    </p>
-  </div>
+  <section class="profili">
+    <h2>Same name everywhere: <strong>talvokstudio</strong></h2>
+    <ul>
+      <li><a href="https://www.instagram.com/talvokstudio/">Instagram</a></li>
+      <li><a href="https://www.threads.com/@talvokstudio">Threads</a></li>
+      <li><a href="https://x.com/talvokstudio">X</a></li>
+      <li><a href="https://www.tiktok.com/@talvokstudio">TikTok</a></li>
+      <li><a href="https://www.youtube.com/@talvokstudio">YouTube</a></li>
+      <li><a href="https://bsky.app/profile/talvokstudio.bsky.social">Bluesky</a></li>
+      <li><a href="https://www.facebook.com/1350013141536080">Facebook</a></li>
+    </ul>
+  </section>
 
+  <section class="studio">
+    <h2 class="etichetta">Also from the studio</h2>
+    <p class="intro">Browser extensions and games, built in public by one person.
+    Everything here runs on your own computer: no account, no upload, no data collection.</p>
+    <div class="prodotti">
+      <div class="prodotto">
+        <h3>Export Button</h3>
+        <p>Any table on any web page becomes a clean Excel file in one click. Real numbers, real dates,
+        leading zeros kept — and it reads tables inside iframes, where other exporters stop.</p>
+        <p class="it" lang="it">Qualsiasi tabella del web in un file Excel pulito, con un clic.</p>
+        <p class="negozi">
+          <a href="https://chromewebstore.google.com/detail/heiihlboddffjcbfmcfokgilkoecloph">Chrome</a>
+          <a href="https://microsoftedge.microsoft.com/addons/detail/ongeneafdldogmoknfiojaknbaehgfmg">Edge</a>
+          <a href="/export-button/">How it works</a>
+        </p>
+      </div>
+      <div class="prodotto">
+        <h3>PDF Page Organizer</h3>
+        <p>Merge, split, reorder, rotate and delete PDF pages inside the browser. Images to PDF and PDF
+        to images too. The file never leaves your computer, so it still works with the <span class="unita">wi-fi</span> switched off.</p>
+        <p class="it" lang="it">Unisci, dividi e riordina le pagine dei PDF senza mandarli a nessuno.</p>
+        <p class="negozi">
+          <a href="https://chromewebstore.google.com/detail/hdodabanbdmjgcpglgcaebekhhhbinam">Chrome</a>
+          <a href="https://microsoftedge.microsoft.com/addons/detail/ehnnpadajelgififdmbkmdcfdnjpmhin">Edge</a>
+          <a href="/pdf-page-organizer/">How it works</a>
+        </p>
+      </div>
+    </div>
+    <div class="prodotto">
+      <h3>Don’t take our word for it: read the permissions</h3>
+      <p>Before you install, the browser lists everything an extension may touch. Both of ours say the same
+      thing: under “Permissions”, “This extension requires no special permissions”; under “Site access”, one
+      single address — extensionpay.com, the page where you pay. Nothing about the sites you visit. Many PDF
+      and Excel extensions ask to read every page you open: check theirs too, and check ours again whenever
+      you like in chrome://extensions → Details.</p>
+      <p class="it" lang="it">Non credere a noi: leggi i permessi. Il browser li elenca prima dell’installazione, e sulle
+      nostre due estensioni c’è un indirizzo solo — quello del pagamento.</p>
+    </div>
+  </section>
 
-  <div class="prodotto">
-    <h2>Don’t take our word for it: read the permissions</h2>
-    <p>Before you install, the browser lists everything an extension may touch. Both of ours say the same
-    thing: under “Permissions”, “This extension requires no special permissions”; under “Site access”, one
-    single address — extensionpay.com, the page where you pay. Nothing about the sites you visit. Many PDF
-    and Excel extensions ask to read every page you open: check theirs too, and check ours again whenever
-    you like in chrome://extensions → Details.</p>
-    <p class="it">Non credere a noi: leggi i permessi. Il browser li elenca prima dell’installazione, e sulle
-    nostre due estensioni c’è un indirizzo solo — quello del pagamento.</p>
-  </div>
-
-
-  <div class="dove">
-    <h2>Where to find us</h2>
-    <p>Same name everywhere: <strong>talvokstudio</strong>.</p>
-    <p class="it">Lo stesso nome ovunque.</p>
-    <p>
-      <a href="https://www.instagram.com/talvokstudio/">Instagram</a>
-      <a href="https://www.threads.com/@talvokstudio">Threads</a>
-      <a href="https://x.com/talvokstudio">X</a>
-      <a href="https://www.tiktok.com/@talvokstudio">TikTok</a>
-      <a href="https://www.youtube.com/@talvokstudio">YouTube</a>
-      <a href="https://bsky.app/profile/talvokstudio.bsky.social">Bluesky</a>
-      <a href="https://www.facebook.com/1350013141536080">Facebook</a>
-    </p>
-  </div>
-
-  <ul class="servizio">
+  <ul class="servizio" lang="it">
     <li><a href="/talvok/privacy.html">Informativa sulla privacy</a></li>
     <li><a href="/talvok/termini.html">Termini di servizio</a></li>
     <li><a href="/talvok/cancellazione-dati.html">Cancellazione dei dati</a></li>
   </ul>
+</main>
 
-  <footer>Games in the works. Follow along: @talvokstudio</footer>
-</main></body></html>
+<footer>Games in the works. Follow along: @talvokstudio</footer>
+
+</body>
+</html>
